@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>化学式・化学反応式ピックアップ</title>
+    <!-- PWA（アプリ化）設定 -->
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="化学式ピックアップ">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='63' font-size='44' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EH%E2%82%82%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ctext x='50' y='63' font-size='44' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EH%E2%82%82%3C/text%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 下付き・上付き文字を見やすく調整 */
+        sub, sup {
+            font-size: 72%;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-sm shrink-0">
+                    H<sub>2</sub>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">
+                        化学式・化学反応式ピックアップ
+                    </h1>
+                    <p class="text-[11px] text-slate-500 truncate">元素記号・名称・生成法をまとめて検索</p>
+                </div>
+            </div>
+            <!-- 右上ボタン群 -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="openNobelBtn" type="button"
+                    class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-amber-800 bg-amber-50 hover:bg-amber-100 active:scale-95 rounded-lg border border-amber-200 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15l-3.5 2 1-4L6 9.5l4-.5L12 5l2 4 4 .5-3.5 3.5 1 4L12 15z"/>
+                    </svg>
+                    <span>ノーベル賞</span>
+                </button>
+                <button id="openHomeBtn" type="button"
+                    class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 rounded-lg border border-slate-200 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/>
+                    </svg>
+                    <span>ホームに追加</span>
+                </button>
+                <button id="openQuizBtn" type="button"
+                    class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 active:scale-95 rounded-lg transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    </svg>
+                    <span>過去問</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-3xl w-full mx-auto px-4 py-5 flex-1">
+        <!-- 検索ボックス -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm mb-4">
+            <label for="searchInput" class="block text-xs font-semibold text-slate-600 mb-2">
+                元素記号（例：Fe, Cu, N）や物質名・反応名（例：アゾ, 電気分解, 沈殿）を入力
+            </label>
+            <div class="relative flex items-center">
+                <svg class="w-5 h-5 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                </svg>
+                <input id="searchInput" type="text" autocomplete="off"
+                    placeholder="例：O / Cu / 中和 / p-フェニルアゾフェノール / 黄色"
+                    class="w-full pl-11 pr-10 py-3 text-sm sm:text-base bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition">
+                <button id="clearBtn" type="button" aria-label="クリア"
+                    class="hidden absolute right-2.5 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- クイックフィルター（種類） -->
+            <div class="flex flex-wrap items-center gap-2 mt-3">
+                <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-lg border bg-slate-900 text-white border-slate-900 transition">
+                    すべて
+                </button>
+                <button type="button" data-filter="化学式" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-lg border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition">
+                    化学式のみ
+                </button>
+                <button type="button" data-filter="化学反応式" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-lg border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition">
+                    化学反応式のみ
+                </button>
+            </div>
+
+            <!-- よく使う検索チップ -->
+            <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-slate-100">
+                <span class="text-[11px] text-slate-400 self-center mr-1">おすすめ:</span>
+                <button type="button" class="chip-btn px-2 py-1 text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition">Cu</button>
+                <button type="button" class="chip-btn px-2 py-1 text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition">Fe</button>
+                <button type="button" class="chip-btn px-2 py-1 text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition">アゾ</button>
+                <button type="button" class="chip-btn px-2 py-1 text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition">電気分解</button>
+                <button type="button" class="chip-btn px-2 py-1 text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition">沈殿</button>
+                <button type="button" class="chip-btn px-2 py-1 text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition">電池</button>
+                <button type="button" class="chip-btn px-2 py-1 text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition">中和</button>
+            </div>
+        </section>
+
+        <!-- 件数表示 -->
+        <div class="flex items-center justify-between mb-3 px-1">
+            <p id="resultCount" class="text-xs font-medium text-slate-500">読み込み中...</p>
+        </div>
+
+        <!-- 結果一覧 -->
+        <div id="results" class="space-y-3"></div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="max-w-3xl w-full mx-auto px-4 py-6 text-center text-[11px] text-slate-400">
+        化学式・化学反応式ピックアップ（生成法つき・PWA対応）
+    </footer>
+
+    <!-- ホームに追加モーダル -->
+    <div id="homeModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-base font-bold text-slate-900">ホーム画面に追加</h2>
+                <button id="closeHomeBtn" type="button" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- Chrome/Edge ワンタップインストールボタン -->
+            <button id="installAppBtn" type="button"
+                class="hidden w-full mb-4 py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl transition">
+                この端末にアプリとしてインストール
+            </button>
+            <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                    <p class="font-bold text-slate-800 mb-1">iPhone / iPad（Safari）</p>
+                    <p>画面下の<strong>共有ボタン</strong>（□に↑）をタップ → <strong>「ホーム画面に追加」</strong>を選択 → 右上の<strong>「追加」</strong>をタップ。</p>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                    <p class="font-bold text-slate-800 mb-1">Android（Chrome）</p>
+                    <p>画面右上の<strong>メニュー（︙）</strong>をタップ → <strong>「ホーム画面に追加」</strong>または<strong>「アプリをインストール」</strong>を選択。</p>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                    <p class="font-bold text-slate-800 mb-1">パソコン（Chrome / Edge）</p>
+                    <p>アドレスバー右端のインストールアイコン、またはメニューから<strong>「ショートカットを作成」</strong>・ブックマーク（<code>Ctrl+D</code> / <code>⌘+D</code>）。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ノーベル化学賞（過去10年）モーダル -->
+    <div id="nobelModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-slate-200 max-h-[88vh] flex flex-col">
+            <div class="flex items-center justify-between mb-3 shrink-0">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">ノーベル化学賞（過去10年）</h2>
+                    <p class="text-[11px] text-slate-500">2016〜2025年の受賞テーマと代表的な化学式・反応式</p>
+                </div>
+                <button id="closeNobelBtn" type="button" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="nobelList" class="space-y-2.5 overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+
+    <!-- 過去問モーダル -->
+    <div id="quizModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-base font-bold text-slate-900">確認クイズ（過去問・重要問題）</h2>
+                <button id="closeQuizBtn" type="button" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- 過去問区分フィルター -->
+            <div class="flex flex-wrap gap-1.5 mb-3">
+                <button type="button" data-quiz-filter="all" class="quiz-filter-btn px-2.5 py-1 text-[11px] font-medium rounded-lg border bg-slate-900 text-white border-slate-900 transition">すべて</button>
+                <button type="button" data-quiz-filter="共テ" class="quiz-filter-btn px-2.5 py-1 text-[11px] font-medium rounded-lg border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition">共通テスト(過去5年)</button>
+                <button type="button" data-quiz-filter="国公立" class="quiz-filter-btn px-2.5 py-1 text-[11px] font-medium rounded-lg border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition">国公立大</button>
+                <button type="button" data-quiz-filter="私立" class="quiz-filter-btn px-2.5 py-1 text-[11px] font-medium rounded-lg border bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition">私立大</button>
+            </div>
+            <div id="quizBody" class="space-y-3">
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span id="quizGroupBadge" class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-blue-100 text-blue-800">区分</span>
+                        <span id="quizProgress" class="text-[11px] font-medium text-slate-500">1 / 1</span>
+                    </div>
+                    <p id="quizCategory" class="text-[11px] font-semibold text-blue-700 mb-1">カテゴリ</p>
+                    <p id="quizQuestion" class="text-sm font-bold text-slate-900 leading-relaxed"></p>
+                </div>
+                <!-- 4択選択肢 -->
+                <div id="quizChoices" class="space-y-2"></div>
+                <div id="quizResultBanner" class="hidden text-xs font-bold px-3 py-2 rounded-lg text-center"></div>
+                <div id="quizAnswerBox" class="hidden p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+                    <p class="text-[11px] font-semibold text-emerald-700 mb-1">解答・解説</p>
+                    <p id="quizAnswer" class="text-sm font-bold text-emerald-900 mb-1"></p>
+                    <p id="quizExplain" class="text-xs text-emerald-800 leading-relaxed"></p>
+                </div>
+                <div class="flex gap-2">
+                    <button id="showAnswerBtn" type="button"
+                        class="flex-1 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition">
+                        答えを見る
+                    </button>
+                    <button id="nextQuizBtn" type="button"
+                        class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl border border-slate-200 transition">
+                        次の問題へ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===========================
+        // 収録データ（化学式・化学反応式・大学レベル・ノーベル賞関連）
+        // ===========================
+        const chemicalData = [
+            // --- 高校化学・基本の化学式・化学反応式 ---
+            { type: '化学式', name: '水', expr: 'H₂O', elements: ['H', 'O'] },
+            { type: '化学式', name: '二酸化炭素', expr: 'CO₂', elements: ['C', 'O'] },
+            { type: '化学式', name: 'アンモニア', expr: 'NH₃', elements: ['N', 'H'] },
+            { type: '化学式', name: '硫酸', expr: 'H₂SO₄', elements: ['H', 'S', 'O'] },
+            { type: '化学式', name: '塩化銀（白色沈殿）', expr: 'AgCl', elements: ['Ag', 'Cl'] },
+            { type: '化学式', name: '硫酸バリウム（白色沈殿）', expr: 'BaSO₄', elements: ['Ba', 'S', 'O'] },
+            { type: '化学式', name: '水酸化銅(II)（青白色沈殿）', expr: 'Cu(OH)₂', elements: ['Cu', 'O', 'H'] },
+            { type: '化学式', name: 'p-フェニルアゾフェノール（橙赤色色素）', expr: 'C₆H₅−N=N−C₆H₄OH', elements: ['C', 'H', 'N', 'O'] },
+            { type: '化学反応式', name: '水の電気分解', expr: '2H₂O → 2H₂ + O₂', elements: ['H', 'O', '電気分解'] },
+            { type: '化学反応式', name: '中和反応（塩酸と水酸化ナトリウム）', expr: 'HCl + NaOH → NaCl + H₂O', elements: ['H', 'Cl', 'Na', 'O', '中和'] },
+            { type: '化学反応式', name: '塩化銀の沈殿生成', expr: 'Ag⁺ + Cl⁻ → AgCl↓（白色）', elements: ['Ag', 'Cl', '沈殿'] },
+            { type: '化学反応式', name: '鉛蓄電池の放電反応', expr: 'Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O', elements: ['Pb', 'S', 'O', 'H', '電池'] },
+            { type: '化学反応式', name: 'ハーバー・ボッシュ法（アンモニア合成）', expr: 'N₂ + 3H₂ ⇄ 2NH₃', elements: ['N', 'H'] },
+            { type: '化学反応式', name: '接触法（硫酸の工業的製法・酸化段階）', expr: '2SO₂ + O₂ ⇄ 2SO₃', elements: ['S', 'O'] },
+            { type: '化学反応式', name: 'ジアゾカップリング（p-フェニルアゾフェノール生成）', expr: 'C₆H₅N₂⁺Cl⁻ + C₆H₅ONa → C₆H₅−N=N−C₆H₄OH + NaCl', elements: ['C', 'H', 'N', 'O', 'Cl', 'Na', 'アゾ'] },
+            { type: '化学反応式', name: '銅と濃硝酸の反応', expr: 'Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O', elements: ['Cu', 'H', 'N', 'O'] },
+            { type: '化学反応式', name: '鉄と希硫酸の反応', expr: 'Fe + H₂SO₄ → FeSO₄ + H₂↑', elements: ['Fe', 'H', 'S', 'O'] },
+            { type: '化学反応式', name: 'ヨードホルム反応（アセトン）', expr: 'CH₃COCH₃ + 3I₂ + 4NaOH → CHI₃↓（黄色） + CH₃COONa + 3NaI + 3H₂O', elements: ['C', 'H', 'O', 'I', 'Na', '黄色', '沈殿'] },
+
+            // --- 大学レベルの高度な化学式・反応式 ---
+            { type: '化学式', name: 'フェロセン（メタロセン錯体）', expr: 'Fe(η⁵-C₅H₅)₂', elements: ['Fe', 'C', 'H'] },
+            { type: '化学反応式', name: 'ディールス・アルダー反応（[4+2]環化付加）', expr: '1,3-ジエン + ジエノフィル → シクロヘキセン誘導体', elements: ['C', 'H'] },
+            { type: '化学反応式', name: 'グリニャール反応（ケトンとの求核付加）', expr: 'R-MgBr + R\'₂C=O →(H₃O⁺) R\'₂RCOH + Mg(OH)Br', elements: ['C', 'H', 'O', 'Mg', 'Br'] },
+            { type: '化学反応式', name: 'ウィッティヒ反応（アルケン合成）', expr: 'R₂C=O + Ph₃P=CHR\' → R₂C=CHR\' + Ph₃P=O', elements: ['C', 'H', 'O', 'P'] },
+            { type: '化学反応式', name: '鈴木・宮浦カップリング（クロスカップリング）', expr: 'R¹-X + R²-B(OH)₂ →[Pd触媒, 塩基] R¹-R²', elements: ['C', 'B', 'Pd'] },
+            { type: '化学反応式', name: 'アルドール縮合（炭素-炭素結合形成）', expr: '2RCH₂CHO →[塩基/酸, Δ] RCH₂CH=C(R)CHO + H₂O', elements: ['C', 'H', 'O'] },
+            { type: '化学反応式', name: 'フリーデル・クラフツ アシル化反応', expr: 'C₆H₆ + RCOCl →[AlCl₃] C₆H₅COR + HCl', elements: ['C', 'H', 'O', 'Cl', 'Al'] },
+            { type: '化学反応式', name: 'SN2反応（二分子求核置換反応）', expr: 'Nu⁻ + R-X → [Nu···R···X]⁻ → Nu-R + X⁻', elements: ['C', 'H', 'X'] },
+            { type: '化学反応式', name: 'E2脱離反応（二分子脱離反応）', expr: 'B⁻ + H-Cβ-Cα-X → B-H + C=C + X⁻', elements: ['C', 'H', 'X'] },
+            { type: '化学反応式', name: 'マイケル付加（共役付加反応）', expr: 'Nu⁻ + C=C-C=O → Nu-C-CH-C=O', elements: ['C', 'H', 'O'] },
+            { type: '化学反応式', name: 'フィッシャーのエステル化', expr: 'R-COOH + R\'-OH ⇄[H⁺触媒] R-COOR\' + H₂O', elements: ['C', 'H', 'O'] },
+
+            // --- 過去10年（2016〜2025年）ノーベル化学賞関連 ---
+            { type: '化学反応式', name: 'CuAACクリック反応（2022年ノーベル化学賞）', expr: 'R-N₃ + HC≡C-R\' →[Cu(I)触媒] 1,4-二置換-1,2,3-トリアゾール', elements: ['C', 'H', 'N', 'Cu'] },
+            { type: '化学反応式', name: '不斉アルドール反応（プロリン触媒・2021年ノーベル化学賞）', expr: 'ケトン + アルデヒド →[L-プロリン] キラル β-ヒドロキシケトン', elements: ['C', 'H', 'O', 'N'] },
+            { type: '化学反応式', name: 'リチウムイオン電池の正極・負極反応（2019年ノーベル化学賞）', expr: 'LiCoO₂ + C₆ ⇄ Li₁₋ₓCoO₂ + LiₓC₆', elements: ['Li', 'Co', 'O', 'C', '電池'] },
+
+            // --- 追加の高校・大学重要化学式＆化学反応式 ---
+            { type: '化学式', name: '過酸化水素', expr: 'H₂O₂', elements: ['H', 'O'] },
+            { type: '化学式', name: '水酸化ナトリウム', expr: 'NaOH', elements: ['Na', 'O', 'H'] },
+            { type: '化学式', name: '炭酸水素ナトリウム（重曹）', expr: 'NaHCO₃', elements: ['Na', 'H', 'C', 'O'] },
+            { type: '化学式', name: '塩化アンモニウム', expr: 'NH₄Cl', elements: ['N', 'H', 'Cl'] },
+            { type: '化学式', name: '硫酸銅(II)五水和物（青色結晶）', expr: 'CuSO₄·5H₂O', elements: ['Cu', 'S', 'O', 'H'] },
+            { type: '化学式', name: '硝酸銀', expr: 'AgNO₃', elements: ['Ag', 'N', 'O'] },
+            { type: '化学式', name: '水酸化鉄(III)（赤褐色沈殿）', expr: 'Fe(OH)₃', elements: ['Fe', 'O', 'H', '沈殿'] },
+            { type: '化学式', name: '硫化銅(II)（黒色沈殿）', expr: 'CuS', elements: ['Cu', 'S', '沈殿'] },
+            { type: '化学式', name: 'クロム酸銀（赤褐色沈殿）', expr: 'Ag₂CrO₄', elements: ['Ag', 'Cr', 'O', '沈殿'] },
+            { type: '化学式', name: 'ベンゼン', expr: 'C₆H₆', elements: ['C', 'H'] },
+            { type: '化学式', name: 'フェノール', expr: 'C₆H₅OH', elements: ['C', 'H', 'O'] },
+            { type: '化学式', name: 'アニリン', expr: 'C₆H₅NH₂', elements: ['C', 'H', 'N'] },
+            { type: '化学式', name: 'サリチル酸', expr: 'C₆H₄(OH)COOH', elements: ['C', 'H', 'O'] },
+            { type: '化学式', name: 'アセチルサリチル酸（アスピリン）', expr: 'C₆H₄(OCOCH₃)COOH', elements: ['C', 'H', 'O'] },
+            { type: '化学反応式', name: '過酸化水素の分解', expr: '2H₂O₂ →[MnO₂] 2H₂O + O₂↑', elements: ['H', 'O', 'Mn'] },
+            { type: '化学反応式', name: 'オストワルト法（硝酸の工業的製法・第1段階）', expr: '4NH₃ + 5O₂ →[Pt] 4NO + 6H₂O', elements: ['N', 'H', 'O', 'Pt'] },
+            { type: '化学反応式', name: 'アンモニアソーダ法（ソルベー法・全体）', expr: '2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂', elements: ['Na', 'Cl', 'Ca', 'C', 'O'] },
+            { type: '化学反応式', name: '溶鉱炉での鉄の還元', expr: 'Fe₂O₃ + 3CO → 2Fe + 3CO₂', elements: ['Fe', 'C', 'O'] },
+            { type: '化学反応式', name: 'ダニエル電池の反応', expr: 'Zn + Cu²⁺ → Zn²⁺ + Cu', elements: ['Zn', 'Cu', '電池'] },
+            { type: '化学反応式', name: '水素-酸素燃料電池の反応', expr: '2H₂ + O₂ → 2H₂O', elements: ['H', 'O', '電池'] },
+            { type: '化学反応式', name: 'ベンゼンのニトロ化', expr: 'C₆H₆ + HNO₃ →[濃H₂SO₄] C₆H₅NO₂ + H₂O', elements: ['C', 'H', 'N', 'O'] },
+            { type: '化学反応式', name: 'ベンゼンのスルホン化', expr: 'C₆H₆ + H₂SO₄ → C₆H₅SO₃H + H₂O', elements: ['C', 'H', 'S', 'O'] },
+            { type: '化学反応式', name: '銀鏡反応（アルデヒドの検出）', expr: 'RCHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → RCOO⁻ + 2Ag↓ + 4NH₃ + 2H₂O', elements: ['Ag', 'N', 'H', 'C', 'O', '沈殿'] },
+            { type: '化学反応式', name: 'フェーリング反応（赤色沈殿）', expr: 'RCHO + 2Cu²⁺ + 5OH⁻ → RCOO⁻ + Cu₂O↓（赤色） + 3H₂O', elements: ['Cu', 'O', 'H', 'C', '沈殿'] },
+            { type: '化学反応式', name: 'エタノールの酸化（アセトアルデヒド生成）', expr: 'C₂H₅OH + 1/2 O₂ →[Cu] CH₃CHO + H₂O', elements: ['C', 'H', 'O', 'Cu'] },
+            { type: '化学反応式', name: 'サリチル酸のアセチル化（アスピリン合成）', expr: 'C₆H₄(OH)COOH + (CH₃CO)₂O → C₆H₄(OCOCH₃)COOH + CH₃COOH', elements: ['C', 'H', 'O'] },
+            { type: '化学反応式', name: 'クメン法（フェノールとアセトンの生成）', expr: 'C₆H₅CH(CH₃)₂ + O₂ →(H⁺) C₆H₅OH + CH₃COCH₃', elements: ['C', 'H', 'O'] }
+        ];
+
+        // 個別の生成法データ
+        const generationMethods = {
+            '水': '水素の燃焼（2H₂ + O₂ → 2H₂O）や中和反応などで生成します。',
+            '二酸化炭素': '石灰石（CaCO₃）に希塩酸を加える実験室的製法や、炭素・有機物の完全燃焼で生成します。',
+            'アンモニア': '実験室では NH₄Cl と Ca(OH)₂ を混合して加熱。工業的にはハーバー・ボッシュ法（Fe触媒、400〜500℃、高温高圧）で合成します。',
+            '硫酸': '工業的には接触法（V₂O₅触媒を用いて SO₂ を SO₃ に酸化し、濃硫酸に吸収させて発煙硫酸とする）で製造します。',
+            '塩化銀（白色沈殿）': 'Ag⁺ を含む水溶液（AgNO₃など）と Cl⁻ を含む水溶液を混合すると、直ちに白色沈殿として生成します。',
+            '硫酸バリウム（白色沈殿）': 'Ba²⁺ を含む水溶液と SO₄²⁻ を含む水溶液を混合すると生成します。',
+            '水酸化銅(II)（青白色沈殿）': 'Cu²⁺ を含む水溶液に NaOH 水溶液または少量のアンモニア水を加えると生成します。',
+            'p-フェニルアゾフェノール（橙赤色色素）': 'アニリンを亜硝酸ナトリウムと塩酸で 0〜5℃ に保ってジアゾ化し、ナトリウムフェノキシド水溶液とカップリングさせて生成します。',
+            '水の電気分解': '少量の NaOH や H₂SO₄ を溶かした水を直流電源で電気分解すると、陰極に H₂、陽極に O₂ が発生します。',
+            '中和反応（塩酸と水酸化ナトリウム）': '強酸（HCl）と強塩基（NaOH）の水溶液を混合すると、瞬時に中和して NaCl と H₂O が生じます。',
+            '塩化銀の沈殿生成': 'AgNO₃ 水溶液に NaCl 水溶液や希塩酸を加えると生成します。',
+            '鉛蓄電池の放電反応': '希硫酸中で正極に PbO₂、負極に Pb を用いて外部回路につなぐと進行します。',
+            'ハーバー・ボッシュ法（アンモニア合成）': '四酸化三鉄（Fe₃O₄）を主成分とする触媒を用い、約 400〜500℃、15〜30 MPa の条件下で合成します。',
+            '接触法（硫酸の工業的製法・酸化段階）': '五酸化バナジウム（V₂O₅）触媒のもと、約 450℃ で SO₂ を酸化します。',
+            'ジアゾカップリング（p-フェニルアゾフェノール生成）': '氷冷下（0〜5℃）で塩化ベンゼンジアゾニウムとナトリウムフェノキシドを反応させます。',
+            '銅と濃硝酸の反応': '常温で銅に濃硝酸を加えると、赤褐色の二酸化窒素（NO₂）を発生して溶けます。',
+            '鉄と希硫酸の反応': '鉄に希硫酸を加えると水素を発生して淡緑色の硫酸鉄(II)水溶液になります。',
+            'ヨードホルム反応（アセトン）': 'CH₃CO− 構造をもつ化合物に I₂ と NaOH 水溶液を加えて温めると、黄色沈殿（CHI₃）を生じます。',
+            'フェロセン（メタロセン錯体）': 'シクロペンタジエニルナトリウム（NaC₅H₅）と塩化鉄(II)（FeCl₂）を THF 中で反応させて合成します。',
+            'ディールス・アルダー反応（[4+2]環化付加）': '共役ジエンと電子求引基をもつジエノフィルを加熱して協奏的に六員環を形成します。',
+            'グリニャール反応（ケトンとの求核付加）': '無水溶媒（THFやジエチルエーテル）中で Mg とハロゲン化アルキルから調製した R-MgBr をカルボニル化合物に反応させ、酸で後処理します。',
+            'ウィッティヒ反応（アルケン合成）': 'ホスホニウム塩を強塩基で処理して得たリンイリドと、アルデヒドまたはケトンを反応させて C=C 二重結合を形成します。',
+            '鈴木・宮浦カップリング（クロスカップリング）': 'パラジウム(0)触媒および塩基の存在下で、有機ホウ素化合物と有機ハロゲン化物をクロスカップリングさせます。',
+            'アルドール縮合（炭素-炭素結合形成）': 'α-水素をもつアルデヒドやケトンを塩基または酸存在下で反応させ、β-ヒドロキシカルボニル化合物を経由して脱水させると α,β-不飽和カルボニル化合物が得られます。',
+            'フリーデル・クラフツ アシル化反応': '無水塩化アルミニウム（AlCl₃）などのルイス酸触媒存在下で、芳香族化合物とアシルクロリドを反応させて芳香族ケトンを合成します。',
+            'SN2反応（二分子求核置換反応）': '非プロトン性極性溶媒（DMSO, アセトンなど）中で、求核剤が脱離基の反対側から協奏的に背面攻撃し、立体反転（ワルデン反転）を伴って進行します。',
+            'E2脱離反応（二分子脱離反応）': '強塩基を用いて、β位の水素と脱離基 X がアンチペリプラナー配座にあるときに一段階で脱離し、アルケンを生成します（ザイツェフ則が成り立つことが多い）。',
+            'マイケル付加（共役付加反応）': 'エノラートなどの軟らかい求核剤が、α,β-不飽和カルボニル化合物の β位炭素（1,4位）へ付加する反応です。',
+            'フィッシャーのエステル化': 'カルボン酸と過剰のアルコールを少量の強酸（濃硫酸など）触媒のもとで加熱還流し、平衡をエステル側へずらして生成します。',
+            'CuAACクリック反応（2022年ノーベル化学賞）': '室温・温和な溶媒中で Cu(I) 触媒（例：CuSO₄ + アスコルビン酸ナトリウム）を用い、有機アジドと末端アルキンを高収率に環化付加させます。',
+            '不斉アルドール反応（プロリン触媒・2021年ノーベル化学賞）': '有機分子触媒 L-プロリン存在下でケトンとアルデヒドを反応させ、高いエナンチオ選択性で不斉炭素を構築します。',
+            'リチウムイオン電池の正極・負極反応（2019年ノーベル化学賞）': '充電時には正極から Li⁺ が脱離して負極（黒鉛）へインターカレーションし、放電時には逆向きに移動します。',
+            '過酸化水素': 'アントラキノン法（工業的）や過酸化バリウムに希硫酸を加える方法などで製造します。',
+            '水酸化ナトリウム': '塩化ナトリウム水溶液の電気分解（イオン交換膜法）により工業的に製造します。',
+            '炭酸水素ナトリウム（重曹）': 'アンモニアソーダ法（ソルベー法）の中間生成物として、NaCl 水溶液に NH₃ と CO₂ を通じて沈殿させます。',
+            '塩化アンモニウム': 'アンモニア（NH₃）と塩化水素（HCl）の気体同士を反応させると白煙となって生じます。',
+            '硫酸銅(II)五水和物（青色結晶）': '銅を熱濃硫酸に溶かした溶液または CuO を希硫酸に溶かした溶液を濃縮・冷却して再結晶させます。',
+            '硝酸銀': '銀を希硝酸に溶かして蒸発乾固させることで得られます。',
+            '水酸化鉄(III)（赤褐色沈殿）': 'Fe³⁺ を含む水溶液に NaOH 水溶液またはアンモニア水を加えると生成します。',
+            '硫化銅(II)（黒色沈殿）': 'Cu²⁺ を含む酸性水溶液に硫化水素（H₂S）を通じると黒色沈殿として生じます。',
+            'クロム酸銀（赤褐色沈殿）': 'Ag⁺ を含む水溶液にクロム酸カリウム（K₂CrO₄）水溶液を加えると生じます。',
+            'ベンゼン': '石油ナフサの接触改質や石炭の乾留（コールタール分留）で得られます。',
+            'フェノール': '工業的にはクメン法（ベンゼン＋プロペン → クメン → ヒドロペルオキシド → 酸分解）で大量生産します。',
+            'アニリン': 'ニトロベンゼンをスズ（Sn）と塩酸で還元し、NaOH で遊離させて得ます。',
+            'サリチル酸': 'ナトリウムフェノキシドに高温高圧で CO₂ を反応させ、酸で処理して合成します（コルベ・シュミット反応）。',
+            'アセチルサリチル酸（アスピリン）': 'サリチル酸に無水酢酸を加えて少量の濃硫酸存在下で加熱アセチル化して得ます。',
+            '過酸化水素の分解': '酸化マンガン(IV)（MnO₂）を触媒として加えると常温で勢いよく酸素（O₂）が発生します。',
+            'オストワルト法（硝酸の工業的製法・第1段階）': '白金（Pt）触媒のもと、約800℃でアンモニアを空気酸化して一酸化窒素（NO）を得ます。',
+            'アンモニアソーダ法（ソルベー法・全体）': '飽和食塩水に NH₃ と CO₂ を通じて NaHCO₃ を析出させ、加熱分解して炭酸ナトリウムを得ます。',
+            '溶鉱炉での鉄の還元': '鉄鉱石（Fe₂O₃）をコークス・石灰石とともに溶鉱炉に入れ、一酸化炭素（CO）で段階的に還元します。',
+            'ダニエル電池の反応': '負極の Zn 板（ZnSO₄ 水溶液）と正極の Cu 板（CuSO₄ 水溶液）を素焼き板や塩橋で仕切って接続します。',
+            '水素-酸素燃料電池の反応': '負極に水素（H₂）、正極に酸素（O₂）を供給し、電気化学的に水と電力を得ます。',
+            'ベンゼンのニトロ化': '濃硝酸と濃硫酸の混酸にベンゼンを加え、約60℃で加熱してニトロベンゼンを得ます。',
+            'ベンゼンのスルホン化': 'ベンゼンに濃硫酸または発煙硫酸を加えて加熱するとベンゼンスルホン酸が得られます。',
+            '銀鏡反応（アルデヒドの検出）': 'アンモニア性硝酸銀水溶液にアルデヒドを加えて温めると、試験管の内側に銀（Ag）が析出します。',
+            'フェーリング反応（赤色沈殿）': 'フェーリング液にアルデヒドを加えて加熱すると、酸化銅(I)（Cu₂O）の赤色沈殿が生じます。',
+            'エタノールの酸化（アセトアルデヒド生成）': '加熱した銅線（CuO）をエタノール蒸気に触れさせるか、二クロム酸カリウムで酸化します。',
+            'サリチル酸のアセチル化（アスピリン合成）': 'サリチル酸に無水酢酸と少量の濃硫酸を加えて60℃程度で加熱反応させます。',
+            'クメン法（フェノールとアセトンの生成）': 'クメンを酸素で酸化してクメンヒドロペルオキシドとし、希硫酸で分解してフェノールとアセトンを得ます。'
+        };
+
+        function getGenerationMethod(item) {
+            if (!item) return '代表的な実験室的・工業的製法または該当反応により生成します。';
+            if (generationMethods[item.name]) return generationMethods[item.name];
+            if (item.type === '化学反応式') return '対応する試薬を適切な温度・触媒・溶媒条件下で混合して進行させます。';
+            return '構成元素の直接化合、酸化還元、またはイオン交換・沈殿反応などによって得られます。';
+        }
+
+        // 過去10年（2016〜2025年）のノーベル化学賞データ
+        const nobelData = [
+            { year: 2025, title: '金属有機構造体（MOF）の開発', laureates: '北川進、リチャード・ロブソン、オマー・ヤギー', formula: 'M²⁺ + 有機配位子 → [M(配位子)]ₙ（多孔性結晶）', note: 'ガス貯蔵・分離・CO₂回収などに応用される精密な多孔性材料の創出。' },
+            { year: 2024, title: '計算によるタンパク質設計と構造予測', laureates: 'デイビッド・ベイカー、デミス・ハサビス、ジョン・ジャンパー', formula: 'アミノ酸配列 → 三次元立体構造（AlphaFold2 / Rosetta）', note: 'AIを用いた高精度なタンパク質立体構造予測と新規タンパク質の設計。' },
+            { year: 2023, title: '量子ドットの発見と合成', laureates: 'ムンジ・バウェンディ、ルイス・ブルース、アレクセイ・エキモフ', formula: 'CdSe / InP ナノ結晶（サイズ依存バンドギャップ）', note: '粒子サイズによって発光波長を制御できる半導体ナノ粒子の実用化。' },
+            { year: 2022, title: 'クリックケミストリーと生体直交化学', laureates: 'キャロライン・ベルトッツィ、モーテン・メルダル、バリー・シャープレス', formula: 'R-N₃ + HC≡C-R\' →[Cu(I)] 1,2,3-トリアゾール', note: '温和な条件で高選択的・高収率に分子同士を連結する反応手法。' },
+            { year: 2021, title: '不斉有機触媒の開発', laureates: 'ベンヤミン・リスト、デビッド・マクミラン', formula: 'ケトン + アルデヒド →[L-プロリン] キラル β-ヒドロキシケトン', note: '金属や酵素を使わず、小さな有機分子で鏡像異性体を作り分ける触媒技術。' },
+            { year: 2020, title: 'ゲノム編集手法（CRISPR/Cas9）の開発', laureates: 'エマニュエル・シャルパンティエ、ジェニファー・ダウドナ', formula: 'DNA + gRNA/Cas9 → 標的部位での二本鎖切断・編集', note: '標的DNA配列を精密に切断・改変できる革新的な遺伝子編集技術。' },
+            { year: 2019, title: 'リチウムイオン電池の開発', laureates: 'ジョン・グッドイナフ、スタンリー・ウィッティンガム、吉野彰', formula: 'LiCoO₂ + C₆ ⇄ Li₁₋ₓCoO₂ + LiₓC₆', note: '小型・軽量で高エネルギー密度の二次電池を実用化し、モバイル社会を実現。' },
+            { year: 2018, title: '酵素の指向性進化法・抗体ファージディスプレイ', laureates: 'フランシス・アーノルド、ジョージ・スミス、グレゴリー・ウィンター', formula: '変異導入・選択の反復 → 高機能酵素 / 抗体医薬品', note: '自然界の進化の仕組みを試験管内で再現し、新しい触媒酵素や医薬品を創出。' },
+            { year: 2017, title: 'クライオ電子顕微鏡の開発', laureates: 'ジャック・デュボシェ、ヨアヒム・フランク、リチャード・ヘンダーソン', formula: '急速凍結試料 + 電子線照射 → 高分解能3D構造', note: '溶液中の生体分子を結晶化せずに原子レベルに近い解像度で観察可能に。' },
+            { year: 2016, title: '分子機械（分子マシン）の設計と合成', laureates: 'ジャン＝ピエール・ソヴァージュ、フレイザー・ストッダート、ベルナルト・フェリンガ', formula: 'カテナン / ロタキサン / 光駆動分子モーター', note: '外部刺激（光・化学エネルギー）で制御された運動をする超分子システム。' }
+        ];
+
+        // ===========================
+        // 共通ヘルパー・状態管理・検索描画
+        // ===========================
+        const searchInput = document.getElementById('searchInput');
+        const clearBtn = document.getElementById('clearBtn');
+        const resultsEl = document.getElementById('results');
+        const resultCountEl = document.getElementById('resultCount');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const chipBtns = document.querySelectorAll('.chip-btn');
+        let currentFilter = 'all';
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderResults() {
+            const rawQuery = searchInput.value.trim();
+            const q = rawQuery.toLowerCase();
+            clearBtn.classList.toggle('hidden', rawQuery.length === 0);
+
+            const filtered = chemicalData.filter(item => {
+                if (currentFilter !== 'all' && item.type !== currentFilter) return false;
+                if (!q) return true;
+                const method = getGenerationMethod(item);
+                const haystack = [
+                    item.name,
+                    item.expr,
+                    item.type,
+                    ...(item.elements || []),
+                    method
+                ].join(' ').toLowerCase();
+                return haystack.includes(q);
+            });
+
+            resultCountEl.textContent = `${filtered.length} 件ヒット（全 ${chemicalData.length} 件）`;
+
+            if (filtered.length === 0) {
+                resultsEl.innerHTML = `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center">
+                        <p class="text-sm font-semibold text-slate-700 mb-1">該当するデータが見つかりませんでした</p>
+                        <p class="text-xs text-slate-500">別のキーワードや元素記号（例：Fe, Cu, O, アゾ, 沈殿）をお試しください。</p>
+                    </div>
+                `;
+                return;
+            }
+
+            resultsEl.innerHTML = filtered.map(item => {
+                const isFormula = item.type === '化学式';
+                const badgeClass = isFormula
+                    ? 'bg-sky-50 text-sky-700 border-sky-200'
+                    : 'bg-indigo-50 text-indigo-700 border-indigo-200';
+                const elementsHtml = (item.elements || []).map(el =>
+                    `<span class="px-1.5 py-0.5 text-[10px] font-medium bg-slate-100 text-slate-600 rounded">${escapeHtml(el)}</span>`
+                ).join('');
+                const method = getGenerationMethod(item);
+
+                return `
+                    <article class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:border-slate-300 transition">
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="px-2 py-0.5 text-[10px] font-semibold rounded-md border ${badgeClass}">
+                                ${escapeHtml(item.type)}
+                            </span>
+                            <h3 class="text-sm font-bold text-slate-900">${escapeHtml(item.name)}</h3>
+                        </div>
+                        <p class="text-base sm:text-lg font-semibold text-slate-900 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 mb-2 overflow-x-auto whitespace-nowrap">
+                            ${escapeHtml(item.expr)}
+                        </p>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-2">
+                            <span class="font-semibold text-slate-800">生成法：</span>${escapeHtml(method)}
+                        </p>
+                        <div class="flex flex-wrap items-center gap-1">
+                            ${elementsHtml}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // 検索・クリア・フィルター・おすすめチップ
+        searchInput.addEventListener('input', renderResults);
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            renderResults();
+            searchInput.focus();
+        });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.dataset.filter;
+                filterBtns.forEach(b => {
+                    const active = b === btn;
+                    b.classList.toggle('bg-slate-900', active);
+                    b.classList.toggle('text-white', active);
+                    b.classList.toggle('border-slate-900', active);
+                    b.classList.toggle('bg-white', !active);
+                    b.classList.toggle('text-slate-600', !active);
+                    b.classList.toggle('border-slate-200', !active);
+                });
+                renderResults();
+            });
+        });
+
+        chipBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                searchInput.value = btn.textContent.trim();
+                renderResults();
+            });
+        });
+
+        // ホームに追加モーダル制御
+        const homeModal = document.getElementById('homeModal');
+        const openHomeBtn = document.getElementById('openHomeBtn');
+        const closeHomeBtn = document.getElementById('closeHomeBtn');
+        openHomeBtn.addEventListener('click', () => homeModal.classList.remove('hidden'));
+        closeHomeBtn.addEventListener('click', () => homeModal.classList.add('hidden'));
+        homeModal.addEventListener('click', (e) => {
+            if (e.target === homeModal) homeModal.classList.add('hidden');
+        });
+
+        // 過去問データ（共通テスト過去5年分・国公立大・私立大／4択形式）
+        const quizList = [
+            {
+                group: '共テ',
+                category: '共通テスト 2025年（理論化学）',
+                question: '気体の状態方程式 PV = nRT を用いて理想気体の密度 d を求める際、モル質量を M とすると d はどの式で表されるか？',
+                choices: ['d = PM / (RT)', 'd = RT / (PM)', 'd = PR / (MT)', 'd = PMT / R'],
+                correctIndex: 0,
+                answer: 'd = PM / (RT)',
+                explain: 'n = w / M を PV = nRT に代入し、d = w / V について整理すると d = PM / (RT) となります。'
+            },
+            {
+                group: '共テ',
+                category: '共通テスト 2024年（無機化学）',
+                question: 'Ag⁺ と Cu²⁺ を含む水溶液に希塩酸を加えたときに沈殿するイオンと、その沈殿の化学式は？',
+                choices: ['Cu²⁺ が CuCl₂（青色沈殿）', 'Ag⁺ が AgCl（白色沈殿）', 'Ag⁺ が Ag₂O（褐色沈殿）', 'Cu²⁺ が Cu(OH)₂（青白色沈殿）'],
+                correctIndex: 1,
+                answer: 'Ag⁺ が AgCl（白色沈殿）として沈殿',
+                explain: 'Cl⁻ で沈殿するのは Ag⁺, Pb²⁺, Hg₂²⁺ です。Cu²⁺ は希塩酸では沈殿しません。'
+            },
+            {
+                group: '共テ',
+                category: '共通テスト 2023年（有機化学）',
+                question: 'エタノールと酢酸を少量の濃硫酸存在下で加熱したときに生成する、果実臭をもつエステルは何ですか？',
+                choices: ['ギ酸エチル', '酢酸メチル', '酢酸エチル', 'プロピオン酸メチル'],
+                correctIndex: 2,
+                answer: '酢酸エチル（CH₃COOC₂H₅）',
+                explain: 'CH₃COOH + C₂H₅OH ⇄ CH₃COOC₂H₅ + H₂O のエステル化反応が進行します。'
+            },
+            {
+                group: '共テ',
+                category: '共通テスト 2022年（電池）',
+                question: '鉛蓄電池が放電するとき、正極・負極の両極で生成する物質の化学式は？',
+                choices: ['PbO₂', 'Pb', 'PbSO₄', 'H₂SO₄'],
+                correctIndex: 2,
+                answer: 'PbSO₄（硫酸鉛(II)）',
+                explain: 'Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O の反応が進行し、両極の質量は増加します。'
+            },
+            {
+                group: '共テ',
+                category: '共通テスト 2021年（理論化学）',
+                question: '非電解質の希薄溶液の沸点上昇度 ΔT は、質量モル濃度 m とモル沸点上昇 Kb を用いてどう表されるか？',
+                choices: ['ΔT = Kb / m', 'ΔT = m / Kb', 'ΔT = Kb · m', 'ΔT = Kb + m'],
+                correctIndex: 2,
+                answer: 'ΔT = Kb · m（電離する場合は i · Kb · m）',
+                explain: '非電解質であれば溶質の種類によらず質量モル濃度 m に比例します。'
+            },
+            {
+                group: '国公立',
+                category: '国公立大（有機化学・芳香族）',
+                question: '塩化ベンゼンジアゾニウムとナトリウムフェノキシドを低温（0〜5℃）で反応させたときに得られる橙赤色の化合物は何ですか？',
+                choices: ['アニリン', 'ニトロベンゼン', 'p-フェニルアゾフェノール', 'サリチル酸メチル'],
+                correctIndex: 2,
+                answer: 'p-フェニルアゾフェノール（C₆H₅−N=N−C₆H₄OH）',
+                explain: 'ジアゾカップリングによってアゾ基（−N=N−）が導入され、橙赤色の色素が生成します。'
+            },
+            {
+                group: '国公立',
+                category: '国公立大（無機化学・工業的製法）',
+                question: 'ハーバー・ボッシュ法でアンモニアを合成する際に用いられる主触媒は何ですか？',
+                choices: ['五酸化バナジウム（V₂O₅）', '四酸化三鉄（Fe₃O₄）を主成分とする鉄系触媒', '白金（Pt）', '酸化マンガン(IV)（MnO₂）'],
+                correctIndex: 1,
+                answer: '四酸化三鉄（Fe₃O₄）を主成分とする鉄系触媒',
+                explain: '高温・高圧（約400〜500℃、15〜30 MPa）で N₂ + 3H₂ ⇄ 2NH₃ を効率よく進行させます。'
+            },
+            {
+                group: '国公立',
+                category: '国公立大（有機化学・フェノール類）',
+                question: '工業的にベンゼンとプロペンからフェノールとアセトンを同時に得る製法は何ですか？',
+                choices: ['クメン法', 'ソルベー法', 'オストワルト法', '接触法'],
+                correctIndex: 0,
+                answer: 'クメン法',
+                explain: 'クメンを酸化してクメンヒドロペルオキシドとし、酸分解するとフェノールとアセトンが生成します。'
+            },
+            {
+                group: '私立',
+                category: '私立大（有機化学・構造決定）',
+                question: 'CH₃CO− 構造または CH₃CH(OH)− 構造をもつ化合物に I₂ と NaOH 水溶液を加えて温めると生じる黄色沈殿の化学式は？',
+                choices: ['AgI', 'PbI₂', 'CHI₃', 'Cu₂O'],
+                correctIndex: 2,
+                answer: 'CHI₃（ヨードホルム・黄色沈殿）',
+                explain: '特異臭をもつ黄色結晶 CHI₃ が沈殿するヨードホルム反応です。'
+            },
+            {
+                group: '私立',
+                category: '私立大（大学化学・ノーベル賞）',
+                question: '2022年ノーベル化学賞の「クリックケミストリー（CuAAC反応）」で、アジドと末端アルキンから1,2,3-トリアゾールを得る反応に必要な触媒は？',
+                choices: ['Pd(0) 触媒', 'Cu(I) 触媒', 'L-プロリン', 'AlCl₃'],
+                correctIndex: 1,
+                answer: 'Cu(I) 触媒（銅(I)触媒）',
+                explain: 'CuAAC反応は温和な条件で位置選択的かつ高収率に進行する代表的なクリック反応です。'
+            },
+            {
+                group: '私立',
+                category: '私立大（有機化学・検出反応）',
+                question: 'フェーリング液にアルデヒドを加えて加熱したときに生じる赤色沈殿の化学式は？',
+                choices: ['CuO', 'Cu₂O', 'CuS', 'Cu(OH)₂'],
+                correctIndex: 1,
+                answer: 'Cu₂O（酸化銅(I)・赤色沈殿）',
+                explain: 'Cu²⁺ がアルデヒドに還元されて、赤色の酸化銅(I)（Cu₂O）として沈殿します。'
+            }
+        ];
+
+        // ノーベル賞モーダル制御
+        const nobelModal = document.getElementById('nobelModal');
+        const openNobelBtn = document.getElementById('openNobelBtn');
+        const closeNobelBtn = document.getElementById('closeNobelBtn');
+        const nobelListEl = document.getElementById('nobelList');
+
+        function renderNobelList() {
+            nobelListEl.innerHTML = nobelData.map(n => `
+                <div class="p-3 bg-amber-50/60 border border-amber-200/80 rounded-xl">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2 py-0.5 text-[11px] font-bold bg-amber-500 text-white rounded-md">${n.year}年</span>
+                        <h3 class="text-xs font-bold text-slate-900">${escapeHtml(n.title)}</h3>
+                    </div>
+                    <p class="text-[11px] text-slate-600 mb-1">受賞者：${escapeHtml(n.laureates)}</p>
+                    <p class="text-xs font-semibold text-slate-900 bg-white border border-amber-100 rounded-lg px-2 py-1 mb-1 overflow-x-auto">${escapeHtml(n.formula)}</p>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(n.note)}</p>
+                </div>
+            `).join('');
+        }
+
+        openNobelBtn.addEventListener('click', () => {
+            renderNobelList();
+            nobelModal.classList.remove('hidden');
+        });
+        closeNobelBtn.addEventListener('click', () => nobelModal.classList.add('hidden'));
+        nobelModal.addEventListener('click', (e) => {
+            if (e.target === nobelModal) nobelModal.classList.add('hidden');
+        });
+
+        // 過去問モーダル
+        const quizModal = document.getElementById('quizModal');
+        const openQuizBtn = document.getElementById('openQuizBtn');
+        const closeQuizBtn = document.getElementById('closeQuizBtn');
+        const quizGroupBadge = document.getElementById('quizGroupBadge');
+        const quizProgress = document.getElementById('quizProgress');
+        const quizCategory = document.getElementById('quizCategory');
+        const quizQuestion = document.getElementById('quizQuestion');
+        const quizChoicesEl = document.getElementById('quizChoices');
+        const quizResultBanner = document.getElementById('quizResultBanner');
+        const quizAnswerBox = document.getElementById('quizAnswerBox');
+        const quizAnswer = document.getElementById('quizAnswer');
+        const quizExplain = document.getElementById('quizExplain');
+        const showAnswerBtn = document.getElementById('showAnswerBtn');
+        const nextQuizBtn = document.getElementById('nextQuizBtn');
+        const quizFilterBtns = document.querySelectorAll('.quiz-filter-btn');
+        let quizFilter = 'all';
+        let quizIndex = 0;
+
+        function getFilteredQuizzes() {
+            if (quizFilter === 'all') return quizList;
+            return quizList.filter(q => q.group === quizFilter);
+        }
+
+        function updateQuizFilterCounts() {
+            const labels = {
+                'all': `すべて (${quizList.length})`,
+                '共テ': `共通テスト(過去5年) (${quizList.filter(q => q.group === '共テ').length})`,
+                '国公立': `国公立大 (${quizList.filter(q => q.group === '国公立').length})`,
+                '私立': `私立大 (${quizList.filter(q => q.group === '私立').length})`
+            };
+            quizFilterBtns.forEach(b => {
+                const key = b.dataset.quizFilter;
+                if (labels[key]) b.textContent = labels[key];
+            });
+        }
+
+        function getGroupBadgeStyle(group) {
+            if (group === '共テ') return 'bg-sky-100 text-sky-800';
+            if (group === '国公立') return 'bg-indigo-100 text-indigo-800';
+            return 'bg-rose-100 text-rose-800';
+        }
+
+        function renderQuiz() {
+            const list = getFilteredQuizzes();
+            if (list.length === 0) return;
+            const currentPos = quizIndex % list.length;
+            const q = list[currentPos];
+
+            quizGroupBadge.className = `px-2 py-0.5 text-[10px] font-bold rounded-md ${getGroupBadgeStyle(q.group)}`;
+            quizGroupBadge.textContent = q.group === '共テ' ? '共通テスト' : q.group + '大';
+            quizProgress.textContent = `${currentPos + 1} / ${list.length}`;
+            quizCategory.textContent = q.category;
+            quizQuestion.textContent = q.question;
+            quizAnswer.textContent = q.answer;
+            quizExplain.textContent = q.explain;
+            quizAnswerBox.classList.add('hidden');
+            quizResultBanner.classList.add('hidden');
+
+            quizChoicesEl.innerHTML = q.choices.map((choice, idx) => `
+                <button type="button" data-choice-idx="${idx}"
+                    class="quiz-choice-btn w-full text-left px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 transition flex items-start gap-2">
+                    <span class="shrink-0 w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold flex items-center justify-center">${idx + 1}</span>
+                    <span>${escapeHtml(choice)}</span>
+                </button>
+            `).join('');
+
+            const choiceBtns = quizChoicesEl.querySelectorAll('.quiz-choice-btn');
+            choiceBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selected = Number(btn.dataset.choiceIdx);
+                    const isCorrect = selected === q.correctIndex;
+
+                    choiceBtns.forEach((b, i) => {
+                        b.disabled = true;
+                        b.classList.remove('hover:bg-slate-50');
+                        if (i === q.correctIndex) {
+                            b.className = 'quiz-choice-btn w-full text-left px-3.5 py-2.5 text-xs sm:text-sm font-bold rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 flex items-start gap-2';
+                        } else if (i === selected && !isCorrect) {
+                            b.className = 'quiz-choice-btn w-full text-left px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-xl border-2 border-rose-400 bg-rose-50 text-rose-800 flex items-start gap-2';
+                        } else {
+                            b.className = 'quiz-choice-btn w-full text-left px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-slate-50 text-slate-400 flex items-start gap-2';
+                        }
+                    });
+
+                    quizResultBanner.className = isCorrect
+                        ? 'text-xs font-bold px-3 py-2 rounded-lg text-center bg-emerald-100 text-emerald-800 border border-emerald-200'
+                        : 'text-xs font-bold px-3 py-2 rounded-lg text-center bg-rose-100 text-rose-800 border border-rose-200';
+                    quizResultBanner.textContent = isCorrect ? '⭕ 正解です！' : '❌ 不正解… 正解を確認しましょう';
+                    quizResultBanner.classList.remove('hidden');
+                    quizAnswerBox.classList.remove('hidden');
+                });
+            });
+        }
+
+        quizFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                quizFilter = btn.dataset.quizFilter;
+                quizIndex = 0;
+                quizFilterBtns.forEach(b => {
+                    const active = b === btn;
+                    b.classList.toggle('bg-slate-900', active);
+                    b.classList.toggle('text-white', active);
+                    b.classList.toggle('border-slate-900', active);
+                    b.classList.toggle('bg-white', !active);
+                    b.classList.toggle('text-slate-600', !active);
+                    b.classList.toggle('border-slate-200', !active);
+                });
+                renderQuiz();
+            });
+        });
+
+        openQuizBtn.addEventListener('click', () => {
+            updateQuizFilterCounts();
+            renderQuiz();
+            quizModal.classList.remove('hidden');
+        });
+        closeQuizBtn.addEventListener('click', () => quizModal.classList.add('hidden'));
+        quizModal.addEventListener('click', (e) => {
+            if (e.target === quizModal) quizModal.classList.add('hidden');
+        });
+        showAnswerBtn.addEventListener('click', () => quizAnswerBox.classList.remove('hidden'));
+        nextQuizBtn.addEventListener('click', () => {
+            const list = getFilteredQuizzes();
+            quizIndex = (quizIndex + 1) % list.length;
+            renderQuiz();
+        });
+
+        // 初期描画
+        renderResults();
+    </script>
+</body>
+</html>
